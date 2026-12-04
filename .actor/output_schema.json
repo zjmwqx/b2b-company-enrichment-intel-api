@@ -1,0 +1,10 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Company enrichment results",
+  "properties": {
+    "records": {"type": "string", "title": "Enriched companies", "template": "{{links.apiDefaultDatasetUrl}}/items"},
+    "csv": {"type": "string", "title": "Company records as CSV", "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv"},
+    "output": {"type": "string", "title": "Delivery receipt or free demo records", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"},
+    "summary": {"type": "string", "title": "Coverage, technology counts and source failures", "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"}
+  }
+}

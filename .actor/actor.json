@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-company-enrichment-intel-api",
+  "title": "B2B Company & Domain Enrichment Intel API",
+  "description": "Enrich company domains with published contacts, hiring and web technology signals, DNS mail configuration, source evidence and a stable change hash.",
+  "version": "0.1",
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "..",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {"dataset": "./dataset_schema.json"}
+}

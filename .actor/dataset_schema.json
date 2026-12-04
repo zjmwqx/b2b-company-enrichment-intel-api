@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "required": ["company_name", "domain", "homepage_url", "tagline", "description", "about_url", "contact_url", "careers_url", "pricing_url", "docs_url", "status_page_url", "social_links", "industry_hints", "tech_stack", "hiring_signals", "emails", "phones", "dns", "provenance", "record_hash", "synthetic"],
+    "properties": {
+      "company_name": {"type": "string"}, "domain": {"type": "string"}, "homepage_url": {"type": "string"},
+      "tagline": {"type": ["string", "null"]}, "description": {"type": ["string", "null"]},
+      "about_url": {"type": ["string", "null"]}, "contact_url": {"type": ["string", "null"]},
+      "careers_url": {"type": ["string", "null"]}, "pricing_url": {"type": ["string", "null"]},
+      "docs_url": {"type": ["string", "null"]}, "status_page_url": {"type": ["string", "null"]},
+      "social_links": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+      "industry_hints": {"type": "array", "items": {"type": "string"}},
+      "tech_stack": {"type": "array", "items": {"type": "string"}},
+      "hiring_signals": {"type": "array", "items": {"type": "string"}},
+      "emails": {"type": "array", "items": {"type": "object", "required": ["email", "type", "source"], "properties": {"email": {"type": "string"}, "type": {"enum": ["role_email", "named_public_contact"]}, "source": {"type": "string"}}}},
+      "phones": {"type": "array", "items": {"type": "object", "required": ["number", "source"], "properties": {"number": {"type": "string"}, "source": {"type": "string"}}}},
+      "dns": {"type": ["object", "null"], "properties": {"mx_provider": {"type": ["string", "null"]}, "mx_hosts": {"type": ["array", "null"], "items": {"type": "string"}}, "accepts_mail": {"type": ["boolean", "null"]}, "spf_present": {"type": ["boolean", "null"]}, "dmarc_present": {"type": ["boolean", "null"]}, "email_readiness_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 100}}},
+      "provenance": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+      "record_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "synthetic": {"type": "boolean"}
+    }
+  },
+  "views": {
+    "companies": {
+      "title": "Companies",
+      "transformation": {"fields": ["company_name", "domain", "tagline", "industry_hints", "tech_stack", "hiring_signals", "emails", "homepage_url", "record_hash"]},
+      "display": {"component": "table", "properties": {"homepage_url": {"label": "Official site", "format": "link"}}}
+    }
+  }
+}

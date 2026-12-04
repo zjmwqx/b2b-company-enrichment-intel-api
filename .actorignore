@@ -1,0 +1,13 @@
+work/
+dist/
+.env*
+.venv/
+storage/
+__pycache__/
+*.pyc
+.pytest_cache/
+tasks/
+tests/
+tools/
+schemas/
+src/package_actor.py

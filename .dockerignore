@@ -1,0 +1,8 @@
+**
+!src/
+!src/*.py
+src/package_actor.py
+!.actor/
+!.actor/*.json
+!requirements.txt
+!Dockerfile
