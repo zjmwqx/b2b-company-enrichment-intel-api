@@ -2,11 +2,14 @@
 
 Give the Actor an official company domain to find published business contacts, pricing and careers pages, hiring platforms, web technology and optional email DNS signals. Each default dataset item represents one company and carries source evidence and a SHA-256 change hash.
 
-## Pricing and free preview
+## Quickstart
+
+1. **Live test.** Click **Try for free**, keep the prefilled domains and DNS check, then click **Start**. The Actor checks Stripe, Linear, Vercel, Supabase and PostHog and writes one record per successful enrichment to the **Default Dataset**. Five rows cost **$0.010** at the list price.
+2. **Free synthetic preview.** Set `demoMode` to `true` or submit `{}` as JSON. The Actor makes zero company-site requests and puts five fictional company records in **OUTPUT**, with coverage in **SUMMARY**. It writes zero dataset items and costs **$0.000** with the stated pricing.
+
+## Pricing
 
 **$2.00 / 1,000 enriched company records** ($0.002/record). Configure Pay Per Event in the Apify Store with the single billable event `apify-default-dataset-item`, zero start fee, and **User pays platform usage = No**. The platform meters each default dataset insert. Source failures are reported in the key-value store.
-
-Run with `{}` or `{"demoMode":true}` for five fictional companies on reserved example domains. Open **OUTPUT** for the complete samples, or **SUMMARY** for their coverage. The demo makes zero company-site requests, writes zero dataset items and costs **$0.000** with the stated pricing. The cloud entry point uses a single authenticated Apify connection for one input read and two key-value writes.
 
 ## Inputs
 

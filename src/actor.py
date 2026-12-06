@@ -14,6 +14,7 @@ from .settings import parse
 EVENT = "apify-default-dataset-item"
 PRICE = Decimal("0.002")
 STATE = "DELIVERY"
+CONCURRENT_DOMAINS = 5
 
 
 def budget(actor, count):
@@ -88,24 +89,36 @@ async def execute(actor, value, collect=enrich):
             state["index"] = len(targets)
             await actor.set_value(STATE, state)
             break
-        t = targets[state["index"]]
-        try:
-            row, warnings = await asyncio.to_thread(collect, t, check_dns, crawler)
-        except ValueError as exc:
-            state["summary"]["failures"].append({"input": t.url or t.name, "reason": str(exc)})
-        else:
-            if row["domain"] not in state["seen"]:
-                state["summary"]["page_warnings"].extend(warnings)
-                state["pending"] = {"domain": row["domain"], "hash": row["record_hash"],
-                                    "stats": summary([row], False, [])}
-                await actor.set_value(STATE, state)
-                await push(row)
-                acknowledge(state)
-                remaining -= 1
-                await actor.set_value(STATE, state)
-                continue
-        state["index"] += 1
-        await actor.set_value(STATE, state)
+        start = state["index"]
+        batch = []
+        # The parser deduplicates explicit domains. Names can still resolve to the same site.
+        for target in targets[start:start + min(remaining, CONCURRENT_DOMAINS)]:
+            if not target.url or target.provided is not None:
+                break
+            batch.append(target)
+        if not batch:
+            batch.append(targets[start])
+        results = await asyncio.gather(*(asyncio.to_thread(collect, target, check_dns, crawler) for target in batch),
+                                       return_exceptions=True)
+        for target, result in zip(batch, results, strict=True):
+            if isinstance(result, ValueError):
+                state["summary"]["failures"].append({"input": target.url or target.name, "reason": str(result)})
+            elif isinstance(result, BaseException):
+                raise result
+            else:
+                row, warnings = result
+                if row["domain"] not in state["seen"]:
+                    state["summary"]["page_warnings"].extend(warnings)
+                    state["pending"] = {"domain": row["domain"], "hash": row["record_hash"],
+                                        "stats": summary([row], False, [])}
+                    await actor.set_value(STATE, state)
+                    await push(row)
+                    acknowledge(state)
+                    remaining -= 1
+                    await actor.set_value(STATE, state)
+                    continue
+            state["index"] += 1
+            await actor.set_value(STATE, state)
     report = {**state["summary"], "delivery_status": "complete"}
     await actor.set_value("SUMMARY", report)
     output = {"demo": False, "datasetItems": report["datasetItems"], "summaryKey": "SUMMARY"}

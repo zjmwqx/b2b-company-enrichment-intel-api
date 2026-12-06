@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "title": "Enrich public company sites",
-  "description": "Supply up to 100 entries in total. Empty selections preview five fictional companies in OUTPUT for free.",
+  "description": "Run the prefilled input to enrich five public SaaS company domains live and write the results to the Default Dataset. Set demoMode to true or submit an empty JSON object for a $0.000 synthetic preview in OUTPUT. Supply up to 100 entries in total.",
   "type": "object",
   "properties": {
-    "domains": {"title": "Company domains", "description": "Official company domains such as stripe.com.", "type": "array", "editor": "stringList", "items": {"type": "string"}, "maxItems": 100},
+    "domains": {"title": "Company domains", "description": "Official company domains such as stripe.com.", "type": "array", "editor": "stringList", "items": {"type": "string"}, "maxItems": 100, "prefill": ["stripe.com", "linear.app", "vercel.com", "supabase.com", "posthog.com"]},
     "urls": {"title": "Company URLs", "description": "Public HTTP or HTTPS company homepages or subpages, without query parameters.", "type": "array", "editor": "stringList", "items": {"type": "string"}, "maxItems": 100},
     "companies": {"title": "Companies", "description": "Company names, domains, or objects with name and domain or url. Names alone use exact public directory matching.", "type": "array", "editor": "json", "maxItems": 100},
     "providedRecords": {"title": "Supplied company records", "description": "Normalize supplied company facts offline. Each object needs a domain or url and at least one fact. See README for fields.", "type": "array", "editor": "json", "maxItems": 100},
-    "checkDns": {"title": "Check public email DNS", "description": "Query MX, SPF and DMARC for live companies using the system resolver.", "type": "boolean", "editor": "checkbox", "default": false},
+    "checkDns": {"title": "Check public email DNS", "description": "Query MX, SPF and DMARC for live companies using the system resolver.", "type": "boolean", "editor": "checkbox", "default": false, "prefill": true},
     "demoMode": {"title": "Free synthetic demo", "description": "Write five samples to OUTPUT and zero items to the default dataset.", "type": "boolean", "editor": "checkbox", "default": false}
   }
 }
